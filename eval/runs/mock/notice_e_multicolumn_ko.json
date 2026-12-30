@@ -1,0 +1,83 @@
+{
+  "notice_id": "notice_e_multicolumn_ko",
+  "image": "data/samples/notice_e_multicolumn_ko.png",
+  "language": "ko",
+  "adapter": "mock:visionpsy2-850m",
+  "cards": [
+    {
+      "key": "due",
+      "value": null,
+      "status": "CHECK",
+      "quote": "2027년 1월 20일(수) 14:00",
+      "note": "verify pass returned a different quote (pass 1: '2027년 1월 20일(수) 14:00', pass 2: '2027년 1월 8일(금)까지')",
+      "downgraded_from": "2027-01-20"
+    },
+    {
+      "key": "amount",
+      "value": 15000,
+      "status": "OK",
+      "quote": "15,000원",
+      "note": "",
+      "currency": "KRW"
+    },
+    {
+      "key": "do",
+      "value": "필기도구와 색연필을 준비해 1층 안내데스크에서 신청합니다.",
+      "status": "OK",
+      "quote": "1층 안내데스크 방문 접수",
+      "note": ""
+    }
+  ],
+  "action_items": [
+    "1월 20일(수) 14:00 도서관 2층 강의실에서 열리는 특강 참석하기",
+    "참가비 15,000원 준비하기",
+    "필기도구, 색연필 챙기기"
+  ],
+  "text_read": "마을 도서관 겨울 특강 안내\n2026년 12월 29일 · 마을 도서관\n1. 특강일: 2027년 1월 20일(수) 14:00\n2. 장소: 도서관 2층 강의실\n3. 대상: 초등학생 30명 (선착순)\n4. 강의 내용: 겨울 그림책 읽기와 만들기\n5. 참가 신청 마감: 2027년 1월 8일(금)까지\n6. 참가비: 15,000원 (재료비 포함)\n7. 준비물: 필기도구, 색연필\n8. 신청 방법: 1층 안내데스크 방문 접수\n마을 도서관장",
+  "verification": {
+    "pass2_quotes": {
+      "due": "2027년 1월 8일(금)까지",
+      "amount": "15,000원"
+    },
+    "traces": [
+      {
+        "key": "due",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": false,
+        "year_in_quote": null,
+        "downgraded": true,
+        "reason": "verify_quote_mismatch"
+      },
+      {
+        "key": "amount",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": true,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      },
+      {
+        "key": "do",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": null,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      }
+    ],
+    "downgrades": [
+      {
+        "key": "due",
+        "reason": "verify_quote_mismatch",
+        "value": "2027-01-20"
+      }
+    ]
+  },
+  "raw": {
+    "pass1": "{\"language\": \"ko\", \"notice_text\": \"마을 도서관 겨울 특강 안내\\n2026년 12월 29일 · 마을 도서관\\n1. 특강일: 2027년 1월 20일(수) 14:00\\n2. 장소: 도서관 2층 강의실\\n3. 대상: 초등학생 30명 (선착순)\\n4. 강의 내용: 겨울 그림책 읽기와 만들기\\n5. 참가 신청 마감: 2027년 1월 8일(금)까지\\n6. 참가비: 15,000원 (재료비 포함)\\n7. 준비물: 필기도구, 색연필\\n8. 신청 방법: 1층 안내데스크 방문 접수\\n마을 도서관장\", \"cards\": [{\"key\": \"due\", \"value\": \"2027-01-20\", \"quote\": \"2027년 1월 20일(수) 14:00\"}, {\"key\": \"amount\", \"value\": 15000, \"currency\": \"KRW\", \"quote\": \"15,000원\"}, {\"key\": \"do\", \"value\": \"필기도구와 색연필을 준비해 1층 안내데스크에서 신청합니다.\", \"quote\": \"1층 안내데스크 방문 접수\"}], \"action_items\": [\"1월 20일(수) 14:00 도서관 2층 강의실에서 열리는 특강 참석하기\", \"참가비 15,000원 준비하기\", \"필기도구, 색연필 챙기기\"]}",
+    "pass2": "{\"due_quote\": \"2027년 1월 8일(금)까지\", \"amount_quote\": \"15,000원\"}"
+  }
+}

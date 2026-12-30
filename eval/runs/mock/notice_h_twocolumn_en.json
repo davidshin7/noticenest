@@ -1,0 +1,83 @@
+{
+  "notice_id": "notice_h_twocolumn_en",
+  "image": "data/samples/notice_h_twocolumn_en.png",
+  "language": "en",
+  "adapter": "mock:visionpsy2-850m",
+  "cards": [
+    {
+      "key": "due",
+      "value": null,
+      "status": "CHECK",
+      "quote": "January 14 to January 28, 2027",
+      "note": "verify pass returned a different quote (pass 1: 'January 14 to January 28, 2027', pass 2: 'January 8, 2027')",
+      "downgraded_from": "2027-01-14"
+    },
+    {
+      "key": "amount",
+      "value": 25,
+      "status": "OK",
+      "quote": "$25 per family",
+      "note": "",
+      "currency": "USD"
+    },
+    {
+      "key": "do",
+      "value": "Register at the front desk and bring an apron and a container.",
+      "status": "OK",
+      "quote": "an apron and a container",
+      "note": ""
+    }
+  ],
+  "action_items": [
+    "Register at the front desk and pay the $25 fee",
+    "Bring an apron and a container",
+    "Classes meet Thursdays at 5:30 PM, January 14 to January 28"
+  ],
+  "text_read": "OAKWOOD COMMUNITY CENTER\nWinter Programs 2027 — Family Cooking Class\nProgram: Family Cooking Class\nSession dates: January 14 to January 28, 2027\nTime: Thursdays, 5:30 PM\nLocation: Kitchen Room B\nClass size: 12 families\nPayment due: January 8, 2027\nFee: $25 per family (ingredients included)\nBring: an apron and a container\nRegister: front desk, open 9:00 to 18:00\nPlease pay at the desk when you register.\nOakwood Community Center · Front Desk",
+  "verification": {
+    "pass2_quotes": {
+      "due": "January 8, 2027",
+      "amount": "$25 per family"
+    },
+    "traces": [
+      {
+        "key": "due",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": false,
+        "year_in_quote": null,
+        "downgraded": true,
+        "reason": "verify_quote_mismatch"
+      },
+      {
+        "key": "amount",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": true,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      },
+      {
+        "key": "do",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": null,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      }
+    ],
+    "downgrades": [
+      {
+        "key": "due",
+        "reason": "verify_quote_mismatch",
+        "value": "2027-01-14"
+      }
+    ]
+  },
+  "raw": {
+    "pass1": "{\"language\": \"en\", \"notice_text\": \"OAKWOOD COMMUNITY CENTER\\nWinter Programs 2027 — Family Cooking Class\\nProgram: Family Cooking Class\\nSession dates: January 14 to January 28, 2027\\nTime: Thursdays, 5:30 PM\\nLocation: Kitchen Room B\\nClass size: 12 families\\nPayment due: January 8, 2027\\nFee: $25 per family (ingredients included)\\nBring: an apron and a container\\nRegister: front desk, open 9:00 to 18:00\\nPlease pay at the desk when you register.\\nOakwood Community Center · Front Desk\", \"cards\": [{\"key\": \"due\", \"value\": \"2027-01-14\", \"quote\": \"January 14 to January 28, 2027\"}, {\"key\": \"amount\", \"value\": 25, \"currency\": \"USD\", \"quote\": \"$25 per family\"}, {\"key\": \"do\", \"value\": \"Register at the front desk and bring an apron and a container.\", \"quote\": \"an apron and a container\"}], \"action_items\": [\"Register at the front desk and pay the $25 fee\", \"Bring an apron and a container\", \"Classes meet Thursdays at 5:30 PM, January 14 to January 28\"]}",
+    "pass2": "{\"due_quote\": \"January 8, 2027\", \"amount_quote\": \"$25 per family\"}"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "notice_id": "notice_d_lowlight_ko",
+  "image": "data/samples/notice_d_lowlight_ko.png",
+  "language": "ko",
+  "adapter": "mock:visionpsy2-850m",
+  "cards": [
+    {
+      "key": "due",
+      "value": "2027-01-12",
+      "status": "OK",
+      "quote": "2027년 1월 12일(화) 18:00까지",
+      "note": ""
+    },
+    {
+      "key": "amount",
+      "value": 20000,
+      "status": "OK",
+      "quote": "20,000원",
+      "note": "",
+      "currency": "KRW"
+    },
+    {
+      "key": "do",
+      "value": "가위, 풀, 색종이를 준비해 1층 안내데스크에서 접수합니다.",
+      "status": "OK",
+      "quote": "1층 안내데스크 방문 접수",
+      "note": ""
+    }
+  ],
+  "action_items": [
+    "1월 12일(화) 18:00까지 1층 안내데스크에서 접수하기",
+    "수강료 20,000원 준비하기",
+    "가위, 풀, 색종이 챙기기"
+  ],
+  "text_read": "한빛문화센터 겨울 방학 특강 안내\n2027년 1월 프로그램 수강생 모집\n지역 주민을 위한 겨울 방학 특강을 아래와 같이 운영합니다. 관심 있는 분들의 많은 참여 바랍니다.\n1. 강좌명: 어린이 종이접기 교실\n2. 접수 마감: 2027년 1월 12일(화) 18:00까지\n3. 수강료: 20,000원 (재료비 포함)\n4. 준비물: 가위, 풀, 색종이\n5. 접수 방법: 1층 안내데스크 방문 접수\n6. 강의실: 2층 제2강의실\n한빛문화센터",
+  "verification": {
+    "pass2_quotes": {
+      "due": "2027년 1월 12일(화) 18:00까지",
+      "amount": "20,000원"
+    },
+    "traces": [
+      {
+        "key": "due",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": true,
+        "year_in_quote": true,
+        "downgraded": false,
+        "reason": ""
+      },
+      {
+        "key": "amount",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": true,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      },
+      {
+        "key": "do",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": null,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      }
+    ],
+    "downgrades": []
+  },
+  "raw": {
+    "pass1": "{\"language\": \"ko\", \"notice_text\": \"한빛문화센터 겨울 방학 특강 안내\\n2027년 1월 프로그램 수강생 모집\\n지역 주민을 위한 겨울 방학 특강을 아래와 같이 운영합니다. 관심 있는 분들의 많은 참여 바랍니다.\\n1. 강좌명: 어린이 종이접기 교실\\n2. 접수 마감: 2027년 1월 12일(화) 18:00까지\\n3. 수강료: 20,000원 (재료비 포함)\\n4. 준비물: 가위, 풀, 색종이\\n5. 접수 방법: 1층 안내데스크 방문 접수\\n6. 강의실: 2층 제2강의실\\n한빛문화센터\", \"cards\": [{\"key\": \"due\", \"value\": \"2027-01-12\", \"quote\": \"2027년 1월 12일(화) 18:00까지\"}, {\"key\": \"amount\", \"value\": 20000, \"currency\": \"KRW\", \"quote\": \"20,000원\"}, {\"key\": \"do\", \"value\": \"가위, 풀, 색종이를 준비해 1층 안내데스크에서 접수합니다.\", \"quote\": \"1층 안내데스크 방문 접수\"}], \"action_items\": [\"1월 12일(화) 18:00까지 1층 안내데스크에서 접수하기\", \"수강료 20,000원 준비하기\", \"가위, 풀, 색종이 챙기기\"]}",
+    "pass2": "{\"due_quote\": \"2027년 1월 12일(화) 18:00까지\", \"amount_quote\": \"20,000원\"}"
+  }
+}

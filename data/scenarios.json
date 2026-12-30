@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0",
+  "title": "NoticeNest synthetic scenario set",
+  "summary": "8 fictional paper notices (6 Korean, 2 English) generated locally with Pillow. Includes clean, tilted/blurry, low-light, two-column, handwritten and glare cases.",
+  "honesty_note": "Synthetic demo set, not a benchmark. Every notice is fictional; no real person, school, library, apartment complex or utility bill is shown.",
+  "field_contract": {
+    "due": {
+      "type": "string",
+      "format": "YYYY-MM-DD",
+      "rule": "deadline the reader must act by; event or session dates are not deadlines"
+    },
+    "amount": {
+      "type": "number|null",
+      "currency": "KRW | USD | null",
+      "rule": "fee shown on the notice"
+    },
+    "do": {
+      "type": "string",
+      "rule": "one short sentence: what to do or bring"
+    },
+    "status": {
+      "values": [
+        "OK",
+        "CHECK"
+      ],
+      "rule": "CHECK when the value is missing, the quote is not found in the read text, the verify pass returns a different quote, or the year is not in the quote"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "notice_a_school_ko",
+      "image": "data/samples/notice_a_school_ko.png",
+      "language": "ko",
+      "demo_case": 1,
+      "difficulty": "clean",
+      "tags": [
+        "clean",
+        "single-column",
+        "ko",
+        "demo"
+      ],
+      "generator": "data/generate_samples.py::notice_a_school_ko",
+      "expected": {
+        "do_any_of": [
+          "참가 신청서",
+          "체육복"
+        ],
+        "due": "2027-01-08",
+        "amount": {
+          "value": 35000,
+          "currency": "KRW"
+        },
+        "status": {
+          "due": "OK",
+          "amount": "OK",
+          "do": "OK"
+        }
+      },
+      "notes": "Main demo notice: three nested items (form deadline, fee, what to bring)."
+    },
+    {
+      "id": "notice_b_tilted_blurry_ko",
+      "image": "data/samples/notice_b_tilted_blurry_ko.png",
+      "language": "ko",
+      "demo_case": 2,
+      "difficulty": "tilted_blurry",
+      "tags": [
+        "tricky",
+        "tilted",
+        "blurry",
+        "low-contrast",
+        "ko",
+        "demo"
+      ],
+      "generator": "data/generate_samples.py::notice_b_tilted_blurry_ko",
+      "expected": {
+        "do_any_of": [
+          "주차",
+          "차량등록증",
+          "관리사무소"
+        ],
+        "due": "2027-01-15",
+        "amount": null,
+        "status": {
+          "due": "OK",
+          "amount": "CHECK",
+          "do": "OK"
+        }
+      },
+      "notes": "Tricky demo notice: rotated 7 degrees, blurred, low contrast; the fee digits are masked on the page, so the amount must stay empty and flagged CHECK."
+    },
+    {
+      "id": "notice_c_library_en",
+      "image": "data/samples/notice_c_library_en.png",
+      "language": "en",
+      "demo_case": 3,
+      "difficulty": "clean",
+      "tags": [
+        "clean",
+        "single-column",
+        "en",
+        "demo"
+      ],
+      "generator": "data/generate_samples.py::notice_c_library_en",
+      "expected": {
+        "do_any_of": [
+          "front desk",
+          "notebook",
+          "pencil"
+        ],
+        "due": "2027-01-09",
+        "amount": {
+          "value": 12,
+          "currency": "USD"
+        },
+        "status": {
+          "due": "OK",
+          "amount": "OK",
+          "do": "OK"
+        }
+      },
+      "notes": "English notice with a different layout; session dates (Jan 16 - Feb 6) are not the deadline."
+    },
+    {
+      "id": "notice_d_lowlight_ko",
+      "image": "data/samples/notice_d_lowlight_ko.png",
+      "language": "ko",
+      "difficulty": "low_light",
+      "tags": [
+        "low-light",
+        "noisy",
+        "vignette",
+        "ko"
+      ],
+      "generator": "data/generate_samples.py::notice_d_lowlight_ko",
+      "expected": {
+        "do_any_of": [
+          "가위",
+          "색종이",
+          "안내데스크"
+        ],
+        "due": "2027-01-12",
+        "amount": {
+          "value": 20000,
+          "currency": "KRW"
+        },
+        "status": {
+          "due": "OK",
+          "amount": "OK",
+          "do": "OK"
+        }
+      },
+      "notes": "Dim, noisy photo taken under low light."
+    },
+    {
+      "id": "notice_e_multicolumn_ko",
+      "image": "data/samples/notice_e_multicolumn_ko.png",
+      "language": "ko",
+      "difficulty": "two_column_nested_dates",
+      "tags": [
+        "two-column",
+        "skewed",
+        "nested-dates",
+        "ko"
+      ],
+      "generator": "data/generate_samples.py::notice_e_multicolumn_ko",
+      "expected": {
+        "do_any_of": [
+          "안내데스크",
+          "필기도구",
+          "색연필"
+        ],
+        "due": "2027-01-08",
+        "amount": {
+          "value": 15000,
+          "currency": "KRW"
+        },
+        "status": {
+          "due": "CHECK",
+          "amount": "OK",
+          "do": "OK"
+        }
+      },
+      "notes": "Two columns and two dates: the class day (Jan 20) is a trap; the real deadline (Jan 8) sits in the right column. The verify pass is expected to expose the mismatch and leave due as CHECK."
+    },
+    {
+      "id": "notice_f_handwritten_ko",
+      "image": "data/samples/notice_f_handwritten_ko.png",
+      "language": "ko",
+      "difficulty": "handwritten_missing_year",
+      "tags": [
+        "handwritten",
+        "no-year",
+        "no-fee",
+        "ko"
+      ],
+      "generator": "data/generate_samples.py::notice_f_handwritten_ko",
+      "expected": {
+        "do_any_of": [
+          "동의서",
+          "예방접종"
+        ],
+        "due": "2027-01-10",
+        "amount": null,
+        "status": {
+          "due": "CHECK",
+          "amount": "CHECK",
+          "do": "OK"
+        }
+      },
+      "notes": "Handwritten memo with no year and no fee. The date quote has no year, so the year-in-quote rule leaves due as CHECK; the missing fee stays empty."
+    },
+    {
+      "id": "notice_g_glare_ko",
+      "image": "data/samples/notice_g_glare_ko.png",
+      "language": "ko",
+      "difficulty": "glare_partial_digits",
+      "tags": [
+        "glare",
+        "overexposed",
+        "ko",
+        "known-failure"
+      ],
+      "generator": "data/generate_samples.py::notice_g_glare_ko",
+      "expected": {
+        "do_any_of": [
+          "가상계좌",
+          "납부"
+        ],
+        "due": "2027-01-20",
+        "amount": {
+          "value": 42800,
+          "currency": "KRW"
+        },
+        "status": {
+          "due": "OK",
+          "amount": "OK",
+          "do": "OK"
+        }
+      },
+      "notes": "Glare washes out the fee digits. The recorded mock model reads 42,300 (true value 42,800) and its quote matches what it read, so the pipeline returns OK with a wrong value: an honest failure kept in RESULTS.md."
+    },
+    {
+      "id": "notice_h_twocolumn_en",
+      "image": "data/samples/notice_h_twocolumn_en.png",
+      "language": "en",
+      "difficulty": "two_column_nested_dates",
+      "tags": [
+        "two-column",
+        "skewed",
+        "nested-dates",
+        "en"
+      ],
+      "generator": "data/generate_samples.py::notice_h_twocolumn_en",
+      "expected": {
+        "do_any_of": [
+          "apron",
+          "front desk",
+          "container"
+        ],
+        "due": "2027-01-08",
+        "amount": {
+          "value": 25,
+          "currency": "USD"
+        },
+        "status": {
+          "due": "CHECK",
+          "amount": "OK",
+          "do": "OK"
+        }
+      },
+      "notes": "English two-column notice: session start (Jan 14) is a trap; payment is due Jan 8. The verify pass exposes the mismatch and leaves due as CHECK."
+    }
+  ]
+}

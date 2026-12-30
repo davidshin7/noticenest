@@ -1,0 +1,25 @@
+scenario,language,difficulty,field,expected_status,expected_value,output_status,output_value,output_currency,output_quote,outcome,note
+notice_a_school_ko,ko,clean,due,OK,2027-01-08,OK,2027-01-08,,2027년 1월 8일(금)까지,correct,
+notice_a_school_ko,ko,clean,amount,OK,35000 KRW,OK,35000,KRW,"35,000원",correct,
+notice_a_school_ko,ko,clean,do,OK,참가 신청서 | 체육복,OK,"참가 신청서를 담임 선생님께 제출하고 체육복, 실내 운동화, 개인 물병을 준비합니다.",,참가 신청서 제출,correct,
+notice_b_tilted_blurry_ko,ko,tilted_blurry,due,OK,2027-01-15,OK,2027-01-15,,2027년 1월 15일(금)까지,correct,
+notice_b_tilted_blurry_ko,ko,tilted_blurry,amount,CHECK,(none),CHECK,,,,flagged_check,금액 자리 판독 불가
+notice_b_tilted_blurry_ko,ko,tilted_blurry,do,OK,주차 | 차량등록증 | 관리사무소,OK,"차량등록증 사본과 신분증을 가지고 관리사무소 1층에서 주차 등록을 하고, 1월 15일까지 관리비를 납부합니다.",,관리사무소 1층,correct,
+notice_c_library_en,en,clean,due,OK,2027-01-09,OK,2027-01-09,,"January 9, 2027",correct,
+notice_c_library_en,en,clean,amount,OK,12 USD,OK,12,USD,$12,correct,
+notice_c_library_en,en,clean,do,OK,front desk | notebook | pencil,OK,"Register at the front desk on the first floor and bring a notebook, a pencil, and a water bottle.",,"a notebook, a pencil, and a water bottle",correct,
+notice_d_lowlight_ko,ko,low_light,due,OK,2027-01-12,OK,2027-01-12,,2027년 1월 12일(화) 18:00까지,correct,
+notice_d_lowlight_ko,ko,low_light,amount,OK,20000 KRW,OK,20000,KRW,"20,000원",correct,
+notice_d_lowlight_ko,ko,low_light,do,OK,가위 | 색종이 | 안내데스크,OK,"가위, 풀, 색종이를 준비해 1층 안내데스크에서 접수합니다.",,1층 안내데스크 방문 접수,correct,
+notice_e_multicolumn_ko,ko,two_column_nested_dates,due,CHECK,2027-01-08,CHECK,,,2027년 1월 20일(수) 14:00,flagged_check,"verify pass returned a different quote (pass 1: '2027년 1월 20일(수) 14:00', pass 2: '2027년 1월 8일(금)까지')"
+notice_e_multicolumn_ko,ko,two_column_nested_dates,amount,OK,15000 KRW,OK,15000,KRW,"15,000원",correct,
+notice_e_multicolumn_ko,ko,two_column_nested_dates,do,OK,안내데스크 | 필기도구 | 색연필,OK,필기도구와 색연필을 준비해 1층 안내데스크에서 신청합니다.,,1층 안내데스크 방문 접수,correct,
+notice_f_handwritten_ko,ko,handwritten_missing_year,due,CHECK,2027-01-10,CHECK,,,1월 10일까지,flagged_check,year is not printed in the quote ('1월 10일까지') — year would be an inference
+notice_f_handwritten_ko,ko,handwritten_missing_year,amount,CHECK,(none),CHECK,,,,flagged_check,금액 없음
+notice_f_handwritten_ko,ko,handwritten_missing_year,do,OK,동의서 | 예방접종,OK,독감 예방접종 동의서와 개인 물통을 등교 전에 보건실로 가져갑니다.,,독감 예방접종 동의서,correct,
+notice_g_glare_ko,ko,glare_partial_digits,due,OK,2027-01-20,OK,2027-01-20,,2027년 1월 20일(수)까지,correct,
+notice_g_glare_ko,ko,glare_partial_digits,amount,OK,42800 KRW,OK,42300,KRW,"42,300원",wrong_value,
+notice_g_glare_ko,ko,glare_partial_digits,do,OK,가상계좌 | 납부,OK,1월 20일까지 가상계좌 입금 또는 관리사무소 방문으로 요금을 납부합니다.,,가상계좌 입금,correct,
+notice_h_twocolumn_en,en,two_column_nested_dates,due,CHECK,2027-01-08,CHECK,,,"January 14 to January 28, 2027",flagged_check,"verify pass returned a different quote (pass 1: 'January 14 to January 28, 2027', pass 2: 'January 8, 2027')"
+notice_h_twocolumn_en,en,two_column_nested_dates,amount,OK,25 USD,OK,25,USD,$25 per family,correct,
+notice_h_twocolumn_en,en,two_column_nested_dates,do,OK,apron | front desk | container,OK,Register at the front desk and bring an apron and a container.,,an apron and a container,correct,

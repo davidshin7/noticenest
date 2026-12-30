@@ -1,0 +1,76 @@
+{
+  "notice_id": "notice_a_school_ko",
+  "image": "data/samples/notice_a_school_ko.png",
+  "language": "ko",
+  "adapter": "mock:visionpsy2-850m",
+  "cards": [
+    {
+      "key": "due",
+      "value": "2027-01-08",
+      "status": "OK",
+      "quote": "2027년 1월 8일(금)까지",
+      "note": ""
+    },
+    {
+      "key": "amount",
+      "value": 35000,
+      "status": "OK",
+      "quote": "35,000원",
+      "note": "",
+      "currency": "KRW"
+    },
+    {
+      "key": "do",
+      "value": "참가 신청서를 담임 선생님께 제출하고 체육복, 실내 운동화, 개인 물병을 준비합니다.",
+      "status": "OK",
+      "quote": "참가 신청서 제출",
+      "note": ""
+    }
+  ],
+  "action_items": [
+    "1월 8일(금)까지 참가 신청서를 담임 선생님께 제출하기",
+    "참가비 35,000원 준비하기",
+    "체육복, 실내 운동화, 개인 물병 챙기기"
+  ],
+  "text_read": "새봄초등학교 가정통신문\n제 2026-128호 | 2026년 12월 29일\n학부모님께, 안녕하십니까.\n다가오는 겨울방학 동안 운영하는 체육 캠프 안내를 아래와 같이 드리오니, 참여를 원하시는 가정에서는 기한 내에 신청하여 주시기 바랍니다.\n1. 행사명: 겨울방학 체육 캠프 (3일간)\n2. 대상: 3~6학년 희망 학생\n3. 참가 신청서 제출: 2027년 1월 8일(금)까지 담임 선생님께 제출\n4. 참가비: 35,000원 (간식비와 교재비 포함)\n5. 준비물: 체육복, 실내 운동화, 개인 물병\n6. 참가 취소: 행사 시작 3일 전까지 담임 선생님께 알리기\n7. 문의: 각 반 담임 선생님\n새봄초등학교장",
+  "verification": {
+    "pass2_quotes": {
+      "due": "2027년 1월 8일(금)까지",
+      "amount": "35,000원"
+    },
+    "traces": [
+      {
+        "key": "due",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": true,
+        "year_in_quote": true,
+        "downgraded": false,
+        "reason": ""
+      },
+      {
+        "key": "amount",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": true,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      },
+      {
+        "key": "do",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": null,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      }
+    ],
+    "downgrades": []
+  },
+  "raw": {
+    "pass1": "{\"language\": \"ko\", \"notice_text\": \"새봄초등학교 가정통신문\\n제 2026-128호 | 2026년 12월 29일\\n학부모님께, 안녕하십니까.\\n다가오는 겨울방학 동안 운영하는 체육 캠프 안내를 아래와 같이 드리오니, 참여를 원하시는 가정에서는 기한 내에 신청하여 주시기 바랍니다.\\n1. 행사명: 겨울방학 체육 캠프 (3일간)\\n2. 대상: 3~6학년 희망 학생\\n3. 참가 신청서 제출: 2027년 1월 8일(금)까지 담임 선생님께 제출\\n4. 참가비: 35,000원 (간식비와 교재비 포함)\\n5. 준비물: 체육복, 실내 운동화, 개인 물병\\n6. 참가 취소: 행사 시작 3일 전까지 담임 선생님께 알리기\\n7. 문의: 각 반 담임 선생님\\n새봄초등학교장\", \"cards\": [{\"key\": \"due\", \"value\": \"2027-01-08\", \"quote\": \"2027년 1월 8일(금)까지\"}, {\"key\": \"amount\", \"value\": 35000, \"currency\": \"KRW\", \"quote\": \"35,000원\"}, {\"key\": \"do\", \"value\": \"참가 신청서를 담임 선생님께 제출하고 체육복, 실내 운동화, 개인 물병을 준비합니다.\", \"quote\": \"참가 신청서 제출\"}], \"action_items\": [\"1월 8일(금)까지 참가 신청서를 담임 선생님께 제출하기\", \"참가비 35,000원 준비하기\", \"체육복, 실내 운동화, 개인 물병 챙기기\"]}",
+    "pass2": "{\"due_quote\": \"2027년 1월 8일(금)까지\", \"amount_quote\": \"35,000원\"}"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "notice_id": "notice_f_handwritten_ko",
+  "image": "data/samples/notice_f_handwritten_ko.png",
+  "language": "ko",
+  "adapter": "mock:visionpsy2-850m",
+  "cards": [
+    {
+      "key": "due",
+      "value": null,
+      "status": "CHECK",
+      "quote": "1월 10일까지",
+      "note": "year is not printed in the quote ('1월 10일까지') — year would be an inference",
+      "downgraded_from": "2027-01-10"
+    },
+    {
+      "key": "amount",
+      "value": null,
+      "status": "CHECK",
+      "quote": "",
+      "note": "금액 없음"
+    },
+    {
+      "key": "do",
+      "value": "독감 예방접종 동의서와 개인 물통을 등교 전에 보건실로 가져갑니다.",
+      "status": "OK",
+      "quote": "독감 예방접종 동의서",
+      "note": ""
+    }
+  ],
+  "action_items": [
+    "등교 전에 독감 예방접종 동의서 가져가기",
+    "개인 물통 챙기기",
+    "문의는 담임 선생님께"
+  ],
+  "text_read": "안내 메모\n1월 10일까지 등교 전에\n독감 예방접종 동의서를\n꼭 가져오기\n준비물: 동의서, 개인 물통\n장소: 보건실\n문의: 담임 선생님",
+  "verification": {
+    "pass2_quotes": {
+      "due": "1월 10일까지",
+      "amount": ""
+    },
+    "traces": [
+      {
+        "key": "due",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": true,
+        "year_in_quote": false,
+        "downgraded": true,
+        "reason": "year_not_in_quote"
+      },
+      {
+        "key": "amount",
+        "value_present": false,
+        "quote_in_text": null,
+        "verify_match": null,
+        "year_in_quote": null,
+        "downgraded": true,
+        "reason": "missing_value"
+      },
+      {
+        "key": "do",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": null,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      }
+    ],
+    "downgrades": [
+      {
+        "key": "due",
+        "reason": "year_not_in_quote",
+        "value": "2027-01-10"
+      },
+      {
+        "key": "amount",
+        "reason": "missing_value",
+        "value": null
+      }
+    ]
+  },
+  "raw": {
+    "pass1": "{\"language\": \"ko\", \"notice_text\": \"안내 메모\\n1월 10일까지 등교 전에\\n독감 예방접종 동의서를\\n꼭 가져오기\\n준비물: 동의서, 개인 물통\\n장소: 보건실\\n문의: 담임 선생님\", \"cards\": [{\"key\": \"due\", \"value\": \"2027-01-10\", \"quote\": \"1월 10일까지\"}, {\"key\": \"amount\", \"value\": null, \"currency\": null, \"quote\": \"\", \"note\": \"금액 없음\"}, {\"key\": \"do\", \"value\": \"독감 예방접종 동의서와 개인 물통을 등교 전에 보건실로 가져갑니다.\", \"quote\": \"독감 예방접종 동의서\"}], \"action_items\": [\"등교 전에 독감 예방접종 동의서 가져가기\", \"개인 물통 챙기기\", \"문의는 담임 선생님께\"]}",
+    "pass2": "{\"due_quote\": \"1월 10일까지\", \"amount_quote\": \"\"}"
+  }
+}

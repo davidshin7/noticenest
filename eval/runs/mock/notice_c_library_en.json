@@ -1,0 +1,77 @@
+{
+  "notice_id": "notice_c_library_en",
+  "image": "data/samples/notice_c_library_en.png",
+  "language": "en",
+  "adapter": "mock:visionpsy2-850m",
+  "cards": [
+    {
+      "key": "due",
+      "value": "2027-01-09",
+      "status": "OK",
+      "quote": "January 9, 2027",
+      "note": ""
+    },
+    {
+      "key": "amount",
+      "value": 12,
+      "status": "OK",
+      "quote": "$12",
+      "note": "",
+      "currency": "USD"
+    },
+    {
+      "key": "do",
+      "value": "Register at the front desk on the first floor and bring a notebook, a pencil, and a water bottle.",
+      "status": "OK",
+      "quote": "a notebook, a pencil, and a water bottle",
+      "note": ""
+    }
+  ],
+  "action_items": [
+    "Register at the front desk by January 9, 2027",
+    "Pay the $12 fee (workbook and materials included)",
+    "Bring a notebook, a pencil, and a water bottle",
+    "Sessions run Saturdays, January 16 to February 6, 2027"
+  ],
+  "text_read": "RIVERSIDE COMMUNITY LIBRARY\nWinter Workshop Series — Registration Notice\nDear Neighbors,\nOur library is opening a four-week winter workshop for beginners. Please read the details below and register at the front desk before the deadline.\n1. Workshop: Creative Storytelling for Beginners\n2. Session dates: Saturdays, January 16 to February 6, 2027\n3. Registration deadline: January 9, 2027\n4. Fee: $12 (includes workbook and materials)\n5. What to bring: a notebook, a pencil, and a water bottle\n6. Where: Front desk, first floor\nRiverside Community Library · Front Desk",
+  "verification": {
+    "pass2_quotes": {
+      "due": "January 9, 2027",
+      "amount": "$12"
+    },
+    "traces": [
+      {
+        "key": "due",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": true,
+        "year_in_quote": true,
+        "downgraded": false,
+        "reason": ""
+      },
+      {
+        "key": "amount",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": true,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      },
+      {
+        "key": "do",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": null,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      }
+    ],
+    "downgrades": []
+  },
+  "raw": {
+    "pass1": "{\"language\": \"en\", \"notice_text\": \"RIVERSIDE COMMUNITY LIBRARY\\nWinter Workshop Series — Registration Notice\\nDear Neighbors,\\nOur library is opening a four-week winter workshop for beginners. Please read the details below and register at the front desk before the deadline.\\n1. Workshop: Creative Storytelling for Beginners\\n2. Session dates: Saturdays, January 16 to February 6, 2027\\n3. Registration deadline: January 9, 2027\\n4. Fee: $12 (includes workbook and materials)\\n5. What to bring: a notebook, a pencil, and a water bottle\\n6. Where: Front desk, first floor\\nRiverside Community Library · Front Desk\", \"cards\": [{\"key\": \"due\", \"value\": \"2027-01-09\", \"quote\": \"January 9, 2027\"}, {\"key\": \"amount\", \"value\": 12, \"currency\": \"USD\", \"quote\": \"$12\"}, {\"key\": \"do\", \"value\": \"Register at the front desk on the first floor and bring a notebook, a pencil, and a water bottle.\", \"quote\": \"a notebook, a pencil, and a water bottle\"}], \"action_items\": [\"Register at the front desk by January 9, 2027\", \"Pay the $12 fee (workbook and materials included)\", \"Bring a notebook, a pencil, and a water bottle\", \"Sessions run Saturdays, January 16 to February 6, 2027\"]}",
+    "pass2": "{\"due_quote\": \"January 9, 2027\", \"amount_quote\": \"$12\"}"
+  }
+}

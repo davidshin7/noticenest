@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0",
+  "description": "Replayed outputs of the local mock model for the 8 synthetic notices. They imitate a small 850M vision-language model, including a misread and a wrong-date pick, so the CHECK rules and verify pass can be exercised without downloading model weights.",
+  "model_label": "visionpsy2-850m-mock (recorded synthetic responses)",
+  "scenarios": {
+    "notice_a_school_ko": {
+      "pass1": {
+        "language": "ko",
+        "notice_text": "새봄초등학교 가정통신문\n제 2026-128호 | 2026년 12월 29일\n학부모님께, 안녕하십니까.\n다가오는 겨울방학 동안 운영하는 체육 캠프 안내를 아래와 같이 드리오니, 참여를 원하시는 가정에서는 기한 내에 신청하여 주시기 바랍니다.\n1. 행사명: 겨울방학 체육 캠프 (3일간)\n2. 대상: 3~6학년 희망 학생\n3. 참가 신청서 제출: 2027년 1월 8일(금)까지 담임 선생님께 제출\n4. 참가비: 35,000원 (간식비와 교재비 포함)\n5. 준비물: 체육복, 실내 운동화, 개인 물병\n6. 참가 취소: 행사 시작 3일 전까지 담임 선생님께 알리기\n7. 문의: 각 반 담임 선생님\n새봄초등학교장",
+        "cards": [
+          {
+            "key": "due",
+            "value": "2027-01-08",
+            "quote": "2027년 1월 8일(금)까지"
+          },
+          {
+            "key": "amount",
+            "value": 35000,
+            "currency": "KRW",
+            "quote": "35,000원"
+          },
+          {
+            "key": "do",
+            "value": "참가 신청서를 담임 선생님께 제출하고 체육복, 실내 운동화, 개인 물병을 준비합니다.",
+            "quote": "참가 신청서 제출"
+          }
+        ],
+        "action_items": [
+          "1월 8일(금)까지 참가 신청서를 담임 선생님께 제출하기",
+          "참가비 35,000원 준비하기",
+          "체육복, 실내 운동화, 개인 물병 챙기기"
+        ]
+      },
+      "pass2": {
+        "due_quote": "2027년 1월 8일(금)까지",
+        "amount_quote": "35,000원"
+      }
+    },
+    "notice_b_tilted_blurry_ko": {
+      "pass1": {
+        "language": "ko",
+        "notice_text": "푸른아파트 관리사무소 안내문\n겨울철 관리비 납부 및 주차 등록 안내\n입주민 여러분께 안내 말씀드립니다. 아래 일정을 확인하여 주시기 바랍니다.\n1. 관리비 납부 기한: 2027년 1월 15일(금)까지\n2. 관리비 금액: 2■■,■■■원 (개별 고지서 참조)\n3. 주차 등록 기간: 2027년 1월 5일부터 1월 16일까지\n4. 주차 등록 장소: 관리사무소 1층\n5. 주차 등록 지참물: 차량등록증 사본, 신분증\n6. 야간 주차 문의: 관리사무소 당직실\n푸른아파트 관리사무소",
+        "cards": [
+          {
+            "key": "due",
+            "value": "2027-01-15",
+            "quote": "2027년 1월 15일(금)까지"
+          },
+          {
+            "key": "amount",
+            "value": null,
+            "currency": null,
+            "quote": "",
+            "note": "금액 자리 판독 불가"
+          },
+          {
+            "key": "do",
+            "value": "차량등록증 사본과 신분증을 가지고 관리사무소 1층에서 주차 등록을 하고, 1월 15일까지 관리비를 납부합니다.",
+            "quote": "관리사무소 1층"
+          }
+        ],
+        "action_items": [
+          "1월 15일(금)까지 관리비 납부하기",
+          "차량등록증 사본과 신분증 챙겨 관리사무소 1층에서 주차 등록하기",
+          "관리비 금액은 개별 고지서에서 확인하기"
+        ]
+      },
+      "pass2": {
+        "due_quote": "2027년 1월 15일(금)까지",
+        "amount_quote": ""
+      }
+    },
+    "notice_c_library_en": {
+      "pass1": {
+        "language": "en",
+        "notice_text": "RIVERSIDE COMMUNITY LIBRARY\nWinter Workshop Series — Registration Notice\nDear Neighbors,\nOur library is opening a four-week winter workshop for beginners. Please read the details below and register at the front desk before the deadline.\n1. Workshop: Creative Storytelling for Beginners\n2. Session dates: Saturdays, January 16 to February 6, 2027\n3. Registration deadline: January 9, 2027\n4. Fee: $12 (includes workbook and materials)\n5. What to bring: a notebook, a pencil, and a water bottle\n6. Where: Front desk, first floor\nRiverside Community Library · Front Desk",
+        "cards": [
+          {
+            "key": "due",
+            "value": "2027-01-09",
+            "quote": "January 9, 2027"
+          },
+          {
+            "key": "amount",
+            "value": 12,
+            "currency": "USD",
+            "quote": "$12"
+          },
+          {
+            "key": "do",
+            "value": "Register at the front desk on the first floor and bring a notebook, a pencil, and a water bottle.",
+            "quote": "a notebook, a pencil, and a water bottle"
+          }
+        ],
+        "action_items": [
+          "Register at the front desk by January 9, 2027",
+          "Pay the $12 fee (workbook and materials included)",
+          "Bring a notebook, a pencil, and a water bottle",
+          "Sessions run Saturdays, January 16 to February 6, 2027"
+        ]
+      },
+      "pass2": {
+        "due_quote": "January 9, 2027",
+        "amount_quote": "$12"
+      }
+    },
+    "notice_d_lowlight_ko": {
+      "pass1": {
+        "language": "ko",
+        "notice_text": "한빛문화센터 겨울 방학 특강 안내\n2027년 1월 프로그램 수강생 모집\n지역 주민을 위한 겨울 방학 특강을 아래와 같이 운영합니다. 관심 있는 분들의 많은 참여 바랍니다.\n1. 강좌명: 어린이 종이접기 교실\n2. 접수 마감: 2027년 1월 12일(화) 18:00까지\n3. 수강료: 20,000원 (재료비 포함)\n4. 준비물: 가위, 풀, 색종이\n5. 접수 방법: 1층 안내데스크 방문 접수\n6. 강의실: 2층 제2강의실\n한빛문화센터",
+        "cards": [
+          {
+            "key": "due",
+            "value": "2027-01-12",
+            "quote": "2027년 1월 12일(화) 18:00까지"
+          },
+          {
+            "key": "amount",
+            "value": 20000,
+            "currency": "KRW",
+            "quote": "20,000원"
+          },
+          {
+            "key": "do",
+            "value": "가위, 풀, 색종이를 준비해 1층 안내데스크에서 접수합니다.",
+            "quote": "1층 안내데스크 방문 접수"
+          }
+        ],
+        "action_items": [
+          "1월 12일(화) 18:00까지 1층 안내데스크에서 접수하기",
+          "수강료 20,000원 준비하기",
+          "가위, 풀, 색종이 챙기기"
+        ]
+      },
+      "pass2": {
+        "due_quote": "2027년 1월 12일(화) 18:00까지",
+        "amount_quote": "20,000원"
+      }
+    },
+    "notice_e_multicolumn_ko": {
+      "pass1": {
+        "language": "ko",
+        "notice_text": "마을 도서관 겨울 특강 안내\n2026년 12월 29일 · 마을 도서관\n1. 특강일: 2027년 1월 20일(수) 14:00\n2. 장소: 도서관 2층 강의실\n3. 대상: 초등학생 30명 (선착순)\n4. 강의 내용: 겨울 그림책 읽기와 만들기\n5. 참가 신청 마감: 2027년 1월 8일(금)까지\n6. 참가비: 15,000원 (재료비 포함)\n7. 준비물: 필기도구, 색연필\n8. 신청 방법: 1층 안내데스크 방문 접수\n마을 도서관장",
+        "cards": [
+          {
+            "key": "due",
+            "value": "2027-01-20",
+            "quote": "2027년 1월 20일(수) 14:00"
+          },
+          {
+            "key": "amount",
+            "value": 15000,
+            "currency": "KRW",
+            "quote": "15,000원"
+          },
+          {
+            "key": "do",
+            "value": "필기도구와 색연필을 준비해 1층 안내데스크에서 신청합니다.",
+            "quote": "1층 안내데스크 방문 접수"
+          }
+        ],
+        "action_items": [
+          "1월 20일(수) 14:00 도서관 2층 강의실에서 열리는 특강 참석하기",
+          "참가비 15,000원 준비하기",
+          "필기도구, 색연필 챙기기"
+        ]
+      },
+      "pass2": {
+        "due_quote": "2027년 1월 8일(금)까지",
+        "amount_quote": "15,000원"
+      }
+    },
+    "notice_f_handwritten_ko": {
+      "pass1": {
+        "language": "ko",
+        "notice_text": "안내 메모\n1월 10일까지 등교 전에\n독감 예방접종 동의서를\n꼭 가져오기\n준비물: 동의서, 개인 물통\n장소: 보건실\n문의: 담임 선생님",
+        "cards": [
+          {
+            "key": "due",
+            "value": "2027-01-10",
+            "quote": "1월 10일까지"
+          },
+          {
+            "key": "amount",
+            "value": null,
+            "currency": null,
+            "quote": "",
+            "note": "금액 없음"
+          },
+          {
+            "key": "do",
+            "value": "독감 예방접종 동의서와 개인 물통을 등교 전에 보건실로 가져갑니다.",
+            "quote": "독감 예방접종 동의서"
+          }
+        ],
+        "action_items": [
+          "등교 전에 독감 예방접종 동의서 가져가기",
+          "개인 물통 챙기기",
+          "문의는 담임 선생님께"
+        ]
+      },
+      "pass2": {
+        "due_quote": "1월 10일까지",
+        "amount_quote": ""
+      }
+    },
+    "notice_g_glare_ko": {
+      "pass1": {
+        "language": "ko",
+        "notice_text": "한결전기 요금 납부 안내\n2026년 12월분 고지서\n고객님께 안내드립니다. 아래 납부 기한 내에 요금을 납부하여 주시기 바랍니다.\n1. 납부 기한: 2027년 1월 20일(수)까지\n2. 납부 금액: 42,300원\n3. 사용 기간: 2026년 12월 1일 ~ 12월 31일\n4. 납부 방법: 가상계좌 입금 또는 관리사무소 방문\n5. 문의: 한결전기 고객센터\n한결전기",
+        "cards": [
+          {
+            "key": "due",
+            "value": "2027-01-20",
+            "quote": "2027년 1월 20일(수)까지"
+          },
+          {
+            "key": "amount",
+            "value": 42300,
+            "currency": "KRW",
+            "quote": "42,300원"
+          },
+          {
+            "key": "do",
+            "value": "1월 20일까지 가상계좌 입금 또는 관리사무소 방문으로 요금을 납부합니다.",
+            "quote": "가상계좌 입금"
+          }
+        ],
+        "action_items": [
+          "1월 20일(수)까지 전기요금 납부하기",
+          "납부 금액 확인하기",
+          "가상계좌 입금 또는 관리사무소 방문"
+        ]
+      },
+      "pass2": {
+        "due_quote": "2027년 1월 20일(수)까지",
+        "amount_quote": "42,300원"
+      }
+    },
+    "notice_h_twocolumn_en": {
+      "pass1": {
+        "language": "en",
+        "notice_text": "OAKWOOD COMMUNITY CENTER\nWinter Programs 2027 — Family Cooking Class\nProgram: Family Cooking Class\nSession dates: January 14 to January 28, 2027\nTime: Thursdays, 5:30 PM\nLocation: Kitchen Room B\nClass size: 12 families\nPayment due: January 8, 2027\nFee: $25 per family (ingredients included)\nBring: an apron and a container\nRegister: front desk, open 9:00 to 18:00\nPlease pay at the desk when you register.\nOakwood Community Center · Front Desk",
+        "cards": [
+          {
+            "key": "due",
+            "value": "2027-01-14",
+            "quote": "January 14 to January 28, 2027"
+          },
+          {
+            "key": "amount",
+            "value": 25,
+            "currency": "USD",
+            "quote": "$25 per family"
+          },
+          {
+            "key": "do",
+            "value": "Register at the front desk and bring an apron and a container.",
+            "quote": "an apron and a container"
+          }
+        ],
+        "action_items": [
+          "Register at the front desk and pay the $25 fee",
+          "Bring an apron and a container",
+          "Classes meet Thursdays at 5:30 PM, January 14 to January 28"
+        ]
+      },
+      "pass2": {
+        "due_quote": "January 8, 2027",
+        "amount_quote": "$25 per family"
+      }
+    }
+  }
+}

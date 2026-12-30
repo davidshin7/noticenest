@@ -1,0 +1,76 @@
+{
+  "notice_id": "notice_g_glare_ko",
+  "image": "data/samples/notice_g_glare_ko.png",
+  "language": "ko",
+  "adapter": "mock:visionpsy2-850m",
+  "cards": [
+    {
+      "key": "due",
+      "value": "2027-01-20",
+      "status": "OK",
+      "quote": "2027년 1월 20일(수)까지",
+      "note": ""
+    },
+    {
+      "key": "amount",
+      "value": 42300,
+      "status": "OK",
+      "quote": "42,300원",
+      "note": "",
+      "currency": "KRW"
+    },
+    {
+      "key": "do",
+      "value": "1월 20일까지 가상계좌 입금 또는 관리사무소 방문으로 요금을 납부합니다.",
+      "status": "OK",
+      "quote": "가상계좌 입금",
+      "note": ""
+    }
+  ],
+  "action_items": [
+    "1월 20일(수)까지 전기요금 납부하기",
+    "납부 금액 확인하기",
+    "가상계좌 입금 또는 관리사무소 방문"
+  ],
+  "text_read": "한결전기 요금 납부 안내\n2026년 12월분 고지서\n고객님께 안내드립니다. 아래 납부 기한 내에 요금을 납부하여 주시기 바랍니다.\n1. 납부 기한: 2027년 1월 20일(수)까지\n2. 납부 금액: 42,300원\n3. 사용 기간: 2026년 12월 1일 ~ 12월 31일\n4. 납부 방법: 가상계좌 입금 또는 관리사무소 방문\n5. 문의: 한결전기 고객센터\n한결전기",
+  "verification": {
+    "pass2_quotes": {
+      "due": "2027년 1월 20일(수)까지",
+      "amount": "42,300원"
+    },
+    "traces": [
+      {
+        "key": "due",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": true,
+        "year_in_quote": true,
+        "downgraded": false,
+        "reason": ""
+      },
+      {
+        "key": "amount",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": true,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      },
+      {
+        "key": "do",
+        "value_present": true,
+        "quote_in_text": true,
+        "verify_match": null,
+        "year_in_quote": null,
+        "downgraded": false,
+        "reason": ""
+      }
+    ],
+    "downgrades": []
+  },
+  "raw": {
+    "pass1": "{\"language\": \"ko\", \"notice_text\": \"한결전기 요금 납부 안내\\n2026년 12월분 고지서\\n고객님께 안내드립니다. 아래 납부 기한 내에 요금을 납부하여 주시기 바랍니다.\\n1. 납부 기한: 2027년 1월 20일(수)까지\\n2. 납부 금액: 42,300원\\n3. 사용 기간: 2026년 12월 1일 ~ 12월 31일\\n4. 납부 방법: 가상계좌 입금 또는 관리사무소 방문\\n5. 문의: 한결전기 고객센터\\n한결전기\", \"cards\": [{\"key\": \"due\", \"value\": \"2027-01-20\", \"quote\": \"2027년 1월 20일(수)까지\"}, {\"key\": \"amount\", \"value\": 42300, \"currency\": \"KRW\", \"quote\": \"42,300원\"}, {\"key\": \"do\", \"value\": \"1월 20일까지 가상계좌 입금 또는 관리사무소 방문으로 요금을 납부합니다.\", \"quote\": \"가상계좌 입금\"}], \"action_items\": [\"1월 20일(수)까지 전기요금 납부하기\", \"납부 금액 확인하기\", \"가상계좌 입금 또는 관리사무소 방문\"]}",
+    "pass2": "{\"due_quote\": \"2027년 1월 20일(수)까지\", \"amount_quote\": \"42,300원\"}"
+  }
+}
